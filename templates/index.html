@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Audio Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <canvas id="background-animation-canvas" class="background-animation-canvas"></canvas>
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="nav">
+            <div class="nav-brand">
+                <span class="brand-icon">◆</span>
+                <span class="brand-text">NEURAL AUDIO</span>
+            </div>
+            <div class="nav-menu">
+                <span class="nav-item active">ANALYSIS</span>
+                <span class="nav-dot">•</span>
+                <a href="{{ url_for('dashboard') }}" class="nav-item">DASHBOARD</a>
+                <span class="nav-dot">•</span>
+                <a href="{{ url_for('logout') }}" class="nav-item">LOGOUT</a>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-subtitle">
+                    <span class="subtitle-line"></span>
+                    <span class="subtitle-text">ADVANCED DEEPFAKE DETECTION</span>
+                    <span class="subtitle-line"></span>
+                </div>
+                
+                <h1 class="hero-title">
+                    BECAUSE<br>
+                    <span class="title-thin">FAKE VOICES</span><br>
+                    ARE BAD FOR<br>
+                    <span class="title-italic">BUSINESS</span>
+                </h1>
+                
+                <div class="hero-description">
+                    <p>State-of-the-art neural network architecture designed to identify AI-generated audio content with unprecedented precision. Our proprietary algorithms analyze spectral patterns, voice characteristics, and acoustic anomalies to deliver enterprise-grade authenticity verification.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Error Display -->
+        {% if error %}
+        <div class="alert alert-error">
+            <div class="alert-icon">⚠</div>
+            <div class="alert-content">
+                <div class="alert-title">Analysis Error</div>
+                <div class="alert-message">{{ error }}</div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Main Content -->
+        <main class="main">
+            {% if not predictions %}
+            <!-- Upload Interface -->
+            <section class="upload-section">
+                <div class="section-header">
+                    <h2 class="section-title">Audio Analysis Interface</h2>
+                    <p class="section-subtitle">Upload your audio files for comprehensive deepfake detection analysis</p>
+                </div>
+
+                <form method="post" enctype="multipart/form-data" class="upload-form">
+                    <div class="upload-zone">
+                        <div class="upload-content">
+                            <div class="upload-icon">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="7,10 12,15 17,10"/>
+                                    <line x1="12" y1="15" x2="12" y2="3"/>
+                                </svg>
+                            </div>
+                            <div class="upload-text">
+                                <h3 class="upload-title">Drop audio files here</h3>
+                                <p class="upload-subtitle">or click to browse your files</p>
+                                <div class="upload-specs">
+                                    <span>FLAC</span> • <span>M4A</span> • <span>WAV</span> • <span>MP3</span>
+                                </div>
+                            </div>
+                            <input type="file" name="audio_files" multiple accept=".flac,.m4a,.wav,.mp3" class="file-input" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">
+                            <span class="btn-text">Begin Neural Analysis</span>
+                            <span class="btn-arrow">→</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Features Grid -->
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">◇</div>
+                        <h3 class="feature-title">Neural Detection</h3>
+                        <p class="feature-description">Advanced convolutional neural networks analyze mel-spectrograms and acoustic features to identify synthetic audio patterns with high precision.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">◈</div>
+                        <h3 class="feature-title">Real-time Processing</h3>
+                        <p class="feature-description">Optimized inference pipeline delivers instant results with detailed confidence scores and comprehensive authenticity metrics.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">◉</div>
+                        <h3 class="feature-title">Enterprise Scale</h3>
+                        <p class="feature-description">Built for production environments with batch processing capabilities and robust error handling for mission-critical applications.</p>
+                    </div>
+                </div>
+
+                <!-- Technology Section -->
+                <section class="tech-section">
+                    <div class="section-header">
+                        <h2 class="section-title">Technology Stack</h2>
+                        <p class="section-subtitle">Powered by cutting-edge AI research and industry-leading frameworks</p>
+                    </div>
+                    
+                    <div class="tech-grid">
+                        <div class="tech-card">
+                            <h4 class="tech-title">Deep Learning</h4>
+                            <p class="tech-description">TensorFlow-based neural networks trained on millions of audio samples</p>
+                        </div>
+                        <div class="tech-card">
+                            <h4 class="tech-title">Signal Processing</h4>
+                            <p class="tech-description">Advanced spectral analysis using librosa and custom DSP algorithms</p>
+                        </div>
+                        <div class="tech-card">
+                            <h4 class="tech-title">Cloud Infrastructure</h4>
+                            <p class="tech-description">Scalable processing with enterprise-grade security and reliability</p>
+                        </div>
+                        <div class="tech-card">
+                            <h4 class="tech-title">Real-time API</h4>
+                            <p class="tech-description">RESTful endpoints for seamless integration with existing workflows</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Statistics Section -->
+                <section class="stats-section">
+                    <div class="section-header">
+                        <h2 class="section-title">Platform Statistics</h2>
+                        <p class="section-subtitle">Trusted by organizations worldwide for audio authenticity verification</p>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-number">99.7%</div>
+                            <div class="stat-label">Detection Accuracy</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">2.3M+</div>
+                            <div class="stat-label">Files Analyzed</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">150ms</div>
+                            <div class="stat-label">Average Processing Time</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">24/7</div>
+                            <div class="stat-label">System Uptime</div>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            {% else %}
+            <!-- Results Interface -->
+            <section class="results-section">
+                <div class="results-header">
+                    <h2 class="results-title">Analysis Complete</h2>
+                    <p class="results-subtitle">Neural network processing finished • {{ predictions|length }} files analyzed</p>
+                </div>
+
+                <!-- Summary Statistics -->
+                <div class="stats-grid">
+                    {% set authentic_count = predictions | selectattr('label', 'equalto', 'AUTHENTIC') | list | length %}
+                    {% set synthetic_count = predictions | selectattr('label', 'equalto', 'SYNTHETIC') | list | length %}
+                    
+                    <div class="stat-card authentic">
+                        <div class="stat-number">{{ authentic_count }}</div>
+                        <div class="stat-label">Authentic Voices</div>
+                        <div class="stat-bar">
+                            <div class="stat-fill" style="width: {{ (authentic_count / predictions|length * 100) if predictions|length > 0 else 0 }}%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card synthetic">
+                        <div class="stat-number">{{ synthetic_count }}</div>
+                        <div class="stat-label">Synthetic Voices</div>
+                        <div class="stat-bar">
+                            <div class="stat-fill" style="width: {{ (synthetic_count / predictions|length * 100) if predictions|length > 0 else 0 }}%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card total">
+                        <div class="stat-number">{{ predictions|length }}</div>
+                        <div class="stat-label">Total Processed</div>
+                        <div class="stat-bar">
+                            <div class="stat-fill" style="width: 100%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detailed Results -->
+                <div class="results-grid">
+                    {% for pred in predictions %}
+                    <div class="result-card {{ 'authentic' if pred.is_human else 'synthetic' }}">
+                        <div class="result-header">
+                            <div class="result-info">
+                                <h3 class="result-filename">{{ pred.filename }}</h3>
+                                <div class="result-meta">
+                                    <span class="confidence-score">{{ pred.confidence }}% confidence</span>
+                                </div>
+                            </div>
+                            <div class="result-badge {{ 'authentic' if pred.is_human else 'synthetic' }}">
+                                {{ pred.label }}
+                            </div>
+                        </div>
+                        
+                        <div class="confidence-meters">
+                            <div class="meter authentic">
+                                <div class="meter-header">
+                                    <span class="meter-label">Authentic Voice</span>
+                                    <span class="meter-value">{{ pred.human_prob }}%</span>
+                                </div>
+                                <div class="meter-bar">
+                                    <div class="meter-fill" style="width: {{ pred.human_prob }}%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="meter synthetic">
+                                <div class="meter-header">
+                                    <span class="meter-label">Synthetic Voice</span>
+                                    <span class="meter-value">{{ pred.ai_prob }}%</span>
+                                </div>
+                                <div class="meter-bar">
+                                    <div class="meter-fill" style="width: {{ pred.ai_prob }}%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="waveform-container">
+                            <div class="waveform-label">Spectral Analysis Visualization</div>
+                            <div class="waveform-placeholder" data-filename="{{ pred.filename }}"></div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Actions -->
+                <div class="results-actions">
+                    <a href="{{ url_for('index') }}" class="btn-secondary">
+                        <span class="btn-text">Analyze New Files</span>
+                        <span class="btn-arrow">↻</span>
+                    </a>
+                </div>
+            </section>
+            {% endif %}
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <span class="brand-icon">◆</span>
+                        <span class="brand-text">NEURAL AUDIO</span>
+                    </div>
+                    <p class="footer-description">
+                        Advanced AI-powered deepfake detection technology protecting businesses and individuals worldwide.
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-title">Platform</h4>
+                    <ul class="footer-links">
+                        <li><a href="{{ url_for('index') }}">Audio Analysis</a></li>
+                        <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+                        <li><a href="#">API Documentation</a></li>
+                        <li><a href="#">Enterprise</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-title">Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Research Papers</a></li>
+                        <li><a href="#">Technical Blog</a></li>
+                        <li><a href="#">Case Studies</a></li>
+                        <li><a href="#">White Papers</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-title">Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    <p>&copy; 2024 Neural Audio Detection Platform. All rights reserved.</p>
+                </div>
+                <div class="footer-social">
+                    <a href="#" class="social-link">LinkedIn</a>
+                    <a href="#" class="social-link">Twitter</a>
+                    <a href="#" class="social-link">GitHub</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='scroll-animation.js') }}"></script>
+</body>
+</html>

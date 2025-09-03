@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AI Audio Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <canvas id="background-animation-canvas" class="background-animation-canvas"></canvas>
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="nav">
+            <div class="nav-brand">
+                <span class="brand-icon">◆</span>
+                <span class="brand-text">NEURAL AUDIO</span>
+            </div>
+            <div class="nav-menu">
+                <a href="{{ url_for('index') }}" class="nav-item">ANALYSIS</a>
+                <span class="nav-dot">•</span>
+                <span class="nav-item active">DASHBOARD</span>
+                <span class="nav-dot">•</span>
+                <a href="{{ url_for('logout') }}" class="nav-item">LOGOUT</a>
+            </div>
+        </nav>
+
+        <!-- Dashboard Header -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-subtitle">
+                    <span class="subtitle-line"></span>
+                    <span class="subtitle-text">WELCOME BACK, {{ session.username.upper() }}</span>
+                    <span class="subtitle-line"></span>
+                </div>
+                
+                <h1 class="hero-title">
+                    YOUR<br>
+                    <span class="title-thin">ANALYSIS</span><br>
+                    <span class="title-italic">DASHBOARD</span>
+                </h1>
+                
+                <div class="hero-description">
+                    <p>Track your audio analysis history and monitor detection patterns across all your processed files.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Content -->
+        <main class="main">
+            <section class="dashboard-section">
+                <div class="section-header">
+                    <h2 class="section-title">Recent Analysis History</h2>
+                    <p class="section-subtitle">Your latest audio detection results</p>
+                </div>
+
+                {% if history %}
+                <div class="history-grid">
+                    {% for item in history %}
+                    <div class="history-card {{ 'authentic' if item[1] == 'AUTHENTIC' else 'synthetic' }}">
+                        <div class="history-header">
+                            <h3 class="history-filename">{{ item[0] }}</h3>
+                            <div class="history-badge {{ 'authentic' if item[1] == 'AUTHENTIC' else 'synthetic' }}">
+                                {{ item[1] }}
+                            </div>
+                        </div>
+                        <div class="history-details">
+                            <div class="history-confidence">{{ item[2] }}% confidence</div>
+                            <div class="history-date">{{ item[3] }}</div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <div class="empty-icon">📊</div>
+                    <h3 class="empty-title">No Analysis History</h3>
+                    <p class="empty-description">Start analyzing audio files to see your results here.</p>
+                    <a href="{{ url_for('index') }}" class="btn-primary">
+                        <span class="btn-text">Start Analysis</span>
+                        <span class="btn-arrow">→</span>
+                    </a>
+                </div>
+                {% endif %}
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <span class="brand-icon">◆</span>
+                        <span class="brand-text">NEURAL AUDIO</span>
+                    </div>
+                    <p class="footer-description">
+                        Advanced AI-powered deepfake detection technology protecting businesses and individuals worldwide.
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-title">Platform</h4>
+                    <ul class="footer-links">
+                        <li><a href="{{ url_for('index') }}">Audio Analysis</a></li>
+                        <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+                        <li><a href="#">API Documentation</a></li>
+                        <li><a href="#">Enterprise</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-title">Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Research Papers</a></li>
+                        <li><a href="#">Technical Blog</a></li>
+                        <li><a href="#">Case Studies</a></li>
+                        <li><a href="#">White Papers</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-title">Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    <p>&copy; 2024 Neural Audio Detection Platform. All rights reserved.</p>
+                </div>
+                <div class="footer-social">
+                    <a href="#" class="social-link">LinkedIn</a>
+                    <a href="#" class="social-link">Twitter</a>
+                    <a href="#" class="social-link">GitHub</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='scroll-animation.js') }}"></script>
+</body>
+</html>

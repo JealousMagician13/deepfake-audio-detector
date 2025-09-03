@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - AI Audio Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='auth.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-content">
+            <!-- Header -->
+            <div class="auth-header">
+                <div class="brand">
+                    <span class="brand-icon">◆</span>
+                    <span class="brand-text">NEURAL AUDIO</span>
+                </div>
+                <h1 class="auth-title">
+                    CREATE<br>
+                    <span class="title-thin">ACCOUNT</span>
+                </h1>
+                <p class="auth-subtitle">Join the platform for advanced neural audio detection</p>
+            </div>
+
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">
+                            <div class="alert-icon">
+                                {% if category == 'error' %}⚠{% elif category == 'success' %}✓{% else %}ℹ{% endif %}
+                            </div>
+                            <div class="alert-message">{{ message }}</div>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <!-- Signup Form -->
+            <form method="post" class="auth-form">
+                <div class="form-group">
+                    <label for="username" class="form-label">Username</label>
+                    <input type="text" id="username" name="username" class="form-input" required>
+                    <div class="form-line"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email" class="form-label">Email Address</label>
+                    <input type="email" id="email" name="email" class="form-input" required>
+                    <div class="form-line"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" id="password" name="password" class="form-input" required>
+                    <div class="form-line"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm_password" class="form-label">Confirm Password</label>
+                    <input type="password" id="confirm_password" name="confirm_password" class="form-input" required>
+                    <div class="form-line"></div>
+                </div>
+
+                <button type="submit" class="auth-btn">
+                    <span class="btn-text">Create Account</span>
+                    <span class="btn-arrow">→</span>
+                </button>
+            </form>
+
+            <!-- Auth Links -->
+            <div class="auth-links">
+                <p class="auth-link-text">Already have an account?</p>
+                <a href="{{ url_for('login') }}" class="auth-link">Sign In</a>
+            </div>
+        </div>
+
+        <!-- Side Content -->
+        <div class="auth-side">
+            <div class="side-content">
+                <h2 class="side-title">Join the Future</h2>
+                <p class="side-description">
+                    Get access to cutting-edge AI technology that's protecting businesses 
+                    and individuals from sophisticated audio deepfakes.
+                </p>
+                <div class="side-features">
+                    <div class="side-feature">
+                        <span class="feature-icon">◇</span>
+                        <span class="feature-text">Unlimited Analysis</span>
+                    </div>
+                    <div class="side-feature">
+                        <span class="feature-icon">◈</span>
+                        <span class="feature-text">Analysis History</span>
+                    </div>
+                    <div class="side-feature">
+                        <span class="feature-icon">◉</span>
+                        <span class="feature-text">Priority Support</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
